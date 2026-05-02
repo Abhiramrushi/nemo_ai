@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N.E.M.O. AI | Neural Enhanced Mission Orchestrator</title>
+    <meta name="description" content="N.E.M.O. - Advanced AI Assistant Interface for Strategic Defense Operations by DRDO">
+    <style>body{background:#030812;margin:0;overflow:hidden}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===================== BOOT SEQUENCE OVERLAY ===================== -->
+    <div id="boot-overlay">
+        <div class="boot-content">
+            <div class="boot-hex-grid"></div>
+            <div class="boot-logo-wrapper">
+                <div class="boot-logo">N.E.M.O.</div>
+                <div class="boot-version">v7.2.1</div>
+            </div>
+            <div class="boot-subtitle">NEURAL ENHANCED MISSION ORCHESTRATOR</div>
+            <div class="boot-divider"></div>
+            <div class="boot-progress-container">
+                <div class="boot-progress">
+                    <div class="boot-progress-bar" id="boot-bar"></div>
+                    <div class="boot-progress-glow"></div>
+                </div>
+                <div class="boot-percent" id="boot-percent">0%</div>
+            </div>
+            <div class="boot-log" id="boot-log"></div>
+            <div class="boot-classification">
+                <span class="classification-badge">TOP SECRET // SCI // NEMO-CORE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MAIN INTERFACE ===================== -->
+    <div id="main-container" class="hidden">
+
+        <!-- Three.js 3D Canvas -->
+        <div id="canvas-container"></div>
+
+        <!-- Ambient Glow -->
+        <div class="ambient-glow"></div>
+
+        <!-- Scan Lines -->
+        <div class="scan-lines"></div>
+        <div class="vignette"></div>
+        <div class="scan-beam"></div>
+
+        <!-- ========== HUD FRAME ========== -->
+        <div class="hud-frame">
+
+            <!-- Top Bar -->
+            <div class="hud-top-bar">
+                <div class="hud-top-section left">
+                    <div class="status-dot online"></div>
+                    <span class="hud-label">SYSTEM</span>
+                    <span class="hud-value" id="sys-status">OPERATIONAL</span>
+                </div>
+                <div class="hud-top-section center">
+                    <div class="hud-title-group">
+                        <div class="hud-title">N . E . M . O .</div>
+                        <div class="hud-subtitle">NEURAL ENHANCED MISSION ORCHESTRATOR</div>
+                    </div>
+                </div>
+                <div class="hud-top-section right">
+                    <span class="hud-label">UTC</span>
+                    <span class="hud-value mono" id="sys-time">--:--:--</span>
+                    <div class="status-dot pulse"></div>
+                </div>
+            </div>
+
+            <!-- ===== LEFT PANEL ===== -->
+            <div class="hud-panel left-panel panel-animate">
+                <div class="panel-header">
+                    <div class="panel-indicator"></div>
+                    <span>SYSTEM DIAGNOSTICS</span>
+                    <div class="panel-badge">LIVE</div>
+                </div>
+                <div class="panel-body">
+                    <div class="metric-row">
+                        <span class="metric-label">CPU CORES</span>
+                        <div class="metric-bar"><div class="metric-fill" id="cpu-bar"></div></div>
+                        <span class="metric-value" id="cpu-val">0%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">NEURAL NET</span>
+                        <div class="metric-bar"><div class="metric-fill neural" id="nn-bar"></div></div>
+                        <span class="metric-value" id="nn-val">0%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">MEMORY</span>
+                        <div class="metric-bar"><div class="metric-fill" id="mem-bar"></div></div>
+                        <span class="metric-value" id="mem-val">0%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">QUANTUM</span>
+                        <div class="metric-bar"><div class="metric-fill quantum" id="q-bar"></div></div>
+                        <span class="metric-value" id="q-val">0%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">THREAT LVL</span>
+                        <div class="metric-bar"><div class="metric-fill threat" id="threat-bar"></div></div>
+                        <span class="metric-value threat-text" id="threat-val">NONE</span>
+                    </div>
+                </div>
+                <div class="panel-divider"></div>
+                <div class="panel-header">
+                    <div class="panel-indicator"></div>
+                    <span>NETWORK TELEMETRY</span>
+                </div>
+                <canvas id="network-canvas" width="300" height="80"></canvas>
+            </div>
+
+            <!-- ===== RIGHT PANEL ===== -->
+            <div class="hud-panel right-panel panel-animate">
+                <div class="panel-header">
+                    <div class="panel-indicator"></div>
+                    <span>THREAT RADAR</span>
+                    <div class="panel-badge green">CLEAR</div>
+                </div>
+                <div class="radar-wrapper">
+                    <canvas id="radar-canvas" width="220" height="220"></canvas>
+                </div>
+                <div class="panel-divider"></div>
+                <div class="panel-header">
+                    <div class="panel-indicator"></div>
+                    <span>SIGNAL SPECTRUM</span>
+                </div>
+                <canvas id="spectrum-canvas" width="300" height="65"></canvas>
+            </div>
+
+            <!-- ===== BOTTOM LEFT PANEL ===== -->
+            <div class="hud-panel bottom-left-panel panel-animate">
+                <div class="panel-header">
+                    <div class="panel-indicator"></div>
+                    <span>MISSION LOG</span>
+                    <div class="panel-badge amber">REC</div>
+                </div>
+                <div class="data-feed" id="data-feed"></div>
+            </div>
+
+            <!-- ===== BOTTOM RIGHT PANEL ===== -->
+            <div class="hud-panel bottom-right-panel panel-animate">
+                <div class="panel-header">
+                    <div class="panel-indicator"></div>
+                    <span>STRATEGIC ASSETS</span>
+                </div>
+                <div class="intel-grid">
+                    <div class="intel-item">
+                        <div class="intel-icon sat">◆</div>
+                        <div class="intel-data">
+                            <span class="intel-label">SATELLITES</span>
+                            <span class="intel-value" id="sat-count">14</span>
+                        </div>
+                    </div>
+                    <div class="intel-item">
+                        <div class="intel-icon drone">◈</div>
+                        <div class="intel-data">
+                            <span class="intel-label">UAV FLEET</span>
+                            <span class="intel-value" id="drone-count">8</span>
+                        </div>
+                    </div>
+                    <div class="intel-item">
+                        <div class="intel-icon sensor">⬡</div>
+                        <div class="intel-data">
+                            <span class="intel-label">SENSORS</span>
+                            <span class="intel-value" id="sensor-count">256</span>
+                        </div>
+                    </div>
+                    <div class="intel-item">
+                        <div class="intel-icon uplink">◎</div>
+                        <div class="intel-data">
+                            <span class="intel-label">UPLINK</span>
+                            <span class="intel-value online-text" id="uplink-status">ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-divider"></div>
+                <div class="panel-header">
+                    <div class="panel-indicator"></div>
+                    <span>WAVEFORM ANALYSIS</span>
+                </div>
+                <canvas id="waveform-canvas" width="300" height="50"></canvas>
+            </div>
+
+            <!-- ===== BOTTOM BAR ===== -->
+            <div class="hud-bottom-bar">
+                <div class="bottom-section">
+                    <span class="coord-label">LAT</span><span class="coord-value" id="lat-val">28.6139°N</span>
+                    <span class="coord-sep">|</span>
+                    <span class="coord-label">LON</span><span class="coord-value" id="lon-val">77.2090°E</span>
+                    <span class="coord-sep">|</span>
+                    <span class="coord-label">ALT</span><span class="coord-value" id="alt-val">216m</span>
+                </div>
+                <div class="bottom-section center-section">
+                    <div class="drdo-badge">
+                        <span class="drdo-text">DEFENCE RESEARCH & DEVELOPMENT ORGANISATION</span>
+                        <span class="drdo-sub">MINISTRY OF DEFENCE • GOVERNMENT OF INDIA</span>
+                    </div>
+                </div>
+                <div class="bottom-section">
+                    <span class="coord-label">ENC</span><span class="coord-value">AES-512</span>
+                    <span class="coord-sep">|</span>
+                    <span class="coord-label">NET</span><span class="coord-value">QUANTUM-MESH</span>
+                    <span class="coord-sep">|</span>
+                    <span class="coord-label">FPS</span><span class="coord-value" id="fps-counter">60</span>
+                </div>
+            </div>
+
+            <!-- Corner Brackets -->
+            <div class="corner-bracket top-left"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="corner-bracket bottom-left"></div>
+            <div class="corner-bracket bottom-right"></div>
+        </div>
+
+        <!-- ===== CENTER RETICLE ===== -->
+        <div class="center-reticle" id="center-reticle">
+            <div class="reticle-ring r1"></div>
+            <div class="reticle-ring r2"></div>
+            <div class="reticle-ring r3"></div>
+            <div class="reticle-tick-ring"></div>
+            <div class="reticle-crosshair h"></div>
+            <div class="reticle-crosshair v"></div>
+            <div class="reticle-label top-label">NEURAL CORE ONLINE</div>
+            <div class="reticle-label bottom-label" id="core-temp">TEMP: 42.7°C</div>
+            <div class="reticle-label left-label">PWR: 98.2%</div>
+            <div class="reticle-label right-label">SYNC: 100%</div>
+        </div>
+
+        <!-- Floating Data Streams -->
+        <div class="data-stream left-stream" id="left-stream"></div>
+        <div class="data-stream right-stream" id="right-stream"></div>
+
+        <!-- ===== AI RESPONSE OVERLAY ===== -->
+        <div class="ai-response" id="ai-response">
+            <div class="ai-response-header">
+                <span class="ai-response-icon">◆</span>
+                <span class="ai-response-name">N.E.M.O.</span>
+                <span class="ai-response-state" id="ai-state-label">STANDBY</span>
+            </div>
+            <div class="ai-response-text" id="ai-text"></div>
+        </div>
+
+        <!-- ===== COMMAND BAR ===== -->
+        <div class="command-bar" id="command-bar">
+            <div class="cmd-state" id="cmd-state-dot"></div>
+            <div class="cmd-state-label" id="cmd-state-text">STANDBY</div>
+            <input type="text" id="cmd-input" class="cmd-input" placeholder='Enter command or say "NEMO"...' autocomplete="off" spellcheck="false" />
+            <button class="cmd-btn mic-btn" id="mic-btn" title="Voice Input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="1" width="6" height="12" rx="3"/>
+                    <path d="M5 10a7 7 0 0 0 14 0"/>
+                    <line x1="12" y1="17" x2="12" y2="22"/>
+                </svg>
+            </button>
+            <button class="cmd-btn settings-btn" id="settings-btn" title="Settings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- ===== SETTINGS MODAL ===== -->
+        <div class="settings-overlay" id="settings-overlay">
+            <div class="settings-modal">
+                <div class="settings-header">
+                    <span>N.E.M.O. CONFIGURATION</span>
+                    <button class="settings-close" id="settings-close">✕</button>
+                </div>
+                <div class="settings-body">
+                    <div class="setting-group">
+                        <label class="setting-label">GEMINI API KEY (Optional)</label>
+                        <p class="setting-desc">Provide a Google Gemini API key for advanced natural language understanding. Without it, NEMO uses the built-in tactical engine.</p>
+                        <input type="password" id="gemini-key-input" class="setting-input" placeholder="Enter Gemini API key..." />
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">VOICE OUTPUT</label>
+                        <div class="setting-toggle-row">
+                            <span class="setting-desc">Enable spoken responses</span>
+                            <button class="toggle-btn active" id="voice-toggle">ON</button>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">MEMORY</label>
+                        <div class="setting-toggle-row">
+                            <span class="setting-desc" id="memory-info">0 interactions stored</span>
+                            <button class="toggle-btn danger" id="memory-clear">PURGE</button>
+                        </div>
+                    </div>
+                    <button class="settings-save" id="settings-save">SAVE & CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/nemo-ai.js"></script>
+    <script src="js/core.js"></script>
+</body>
+</html>
